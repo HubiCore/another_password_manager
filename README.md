@@ -1,8 +1,6 @@
-# Welcome to your HeroUI Native app 👋
+# another_password_manager
 
-This is an [Expo](https://expo.dev) project preconfigured with
-[HeroUI Native](https://heroui.com/docs/native), [Uniwind](https://docs.uniwind.dev)
-(Tailwind CSS for React Native), and [Expo Router](https://docs.expo.dev/router/introduction).
+A project for a subject Mobile Applications
 
 ## Get started
 
@@ -36,10 +34,47 @@ You can start developing by editing the files inside the **src/app** directory. 
 - TypeScript with `strict: true` and `@/*` path alias to `./src/*`
 - React Compiler enabled
 
+## Screens (everything here can be changed, this is just graph we wrote):
+- Menu
+- Settings (Color picker, dark mode, authors)
+- Profile Picker
+- Account Creation/Registration (email + password + quick verification: NFC, camera, one-time code send to e-mail)
+- List of Password
+- 2fa authorization
+- articles/news about data-leaks
+- login history (ip, localization)
+- password tester (if in any breaches and strenght)
+
+## Commit conventions
+
+We use [Conventional Commits](https://www.conventionalcommits.org/). Format:
+
+```
+<type>(<optional scope>): <short description>
+```
+
+Example: `feat(auth): add NFC verification on registration`
+
+| Type       | Meaning                                                               |
+| ---------- | --------------------------------------------------------------------- |
+| `feat`     | A new feature                                                         |
+| `fix`      | A bug fix                                                             |
+| `docs`     | Documentation-only changes (e.g. README)                              |
+| `style`    | Formatting changes that don't affect logic (whitespace, semicolons)   |
+| `refactor` | Code change that neither fixes a bug nor adds a feature               |
+| `perf`     | A change that improves performance                                    |
+| `test`     | Adding or fixing tests                                                |
+| `build`    | Changes to the build system or dependencies (npm, Metro, Expo config) |
+| `ci`       | Changes to CI configuration and scripts                               |
+| `chore`    | Maintenance tasks that don't touch `src` or tests (e.g. `.gitignore`) |
+| `revert`   | Reverts a previous commit                                             |
+
+Append `!` after the type (e.g. `feat!: change vault format`) or add a `BREAKING CHANGE:` footer for breaking changes.
+
 ## Learn more
 
 - [HeroUI Native components](https://heroui.com/docs/native) — full component reference
 - [Expo documentation](https://docs.expo.dev/) — Expo fundamentals and guides
 - [Uniwind documentation](https://docs.uniwind.dev) — Tailwind for React Native
 - [Expo Router](https://docs.expo.dev/router/introduction) — file-based routing
-# another_password_manager
+
