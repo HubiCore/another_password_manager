@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Button, Typography } from "heroui-native";
 import type { JSX } from "react";
 import { View } from "react-native";
+import { Link } from "expo-router"
 
 //Kilka rzeczy informacyjnych: bez tego animation przyciski zamieniają się na niebieskie po naciśnięciu,
 //więc to zostaje. Może jak będą przejścia to nie będzie sensu tego mieć, więc to wywalimy
@@ -42,15 +43,17 @@ export default function HomeScreen(): JSX.Element {
           <Ionicons name="warning-outline" size={18} color="white" />
           <Button.Label>Data leaks</Button.Label>
         </Button>
-        <Button className="flex-1 gap-2 bg-red-700" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="flask-outline" size={18} color="white" />
-          <Button.Label>Tester</Button.Label>
-        </Button>
+        <Link href="/tester" push asChild>
+          <Button className="flex-1 gap-2 bg-red-700" animation={{
+            highlight: {
+              backgroundColor: { value: "#000000" },
+              opacity: { value: [0, 0.15] },
+            },
+          }}>
+            <Ionicons name="flask-outline" size={18} color="white" />
+            <Button.Label>Tester</Button.Label>
+          </Button>
+        </Link>
       </View>
       <View className="flex-row gap-4 mt-auto">
         <Button className="flex-1 gap-2 bg-red-500" animation={{
