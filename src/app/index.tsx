@@ -2,7 +2,7 @@ import MenuButton from "@/components/MenuButton";
 import { Typography } from "heroui-native";
 import type { JSX } from "react";
 import { View } from "react-native";
-
+import { GlassButton } from "@/components/glass_button";
 export default function HomeScreen(): JSX.Element {
   return (
     <View className="flex-1 gap-2 bg-background justify-start gap-4 px-6 pt-20 pb-12">
