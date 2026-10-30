@@ -6,6 +6,7 @@ import { View } from "react-native";
 export default function HomeScreen(): JSX.Element {
   return (
     <View className="flex-1 gap-2 bg-background justify-start gap-4 px-6 pt-20 pb-12">
+      <GlassButton label="Passwords" icon="key-outline" color="emerald" />
       <View className="flex-row">
         <Typography.Heading type="h2">Another Password Manager</Typography.Heading>
       </View>
