@@ -1,10 +1,7 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Button, Typography } from "heroui-native";
+import MenuButton from "@/components/MenuButton";
+import { Typography } from "heroui-native";
 import type { JSX } from "react";
 import { View } from "react-native";
-
-//Kilka rzeczy informacyjnych: bez tego animation przyciski zamieniają się na niebieskie po naciśnięciu,
-//więc to zostaje. Może jak będą przejścia to nie będzie sensu tego mieć, więc to wywalimy
 
 export default function HomeScreen(): JSX.Element {
   return (
@@ -13,64 +10,16 @@ export default function HomeScreen(): JSX.Element {
         <Typography.Heading type="h2">Another Password Manager</Typography.Heading>
       </View>
       <View className="flex-row gap-4">
-        <Button className="flex-1 gap-2 bg-emerald-600" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="key-outline" size={18} color="white" />
-          <Button.Label>Passwords</Button.Label>
-        </Button>
-        <Button className="flex-1 gap-2 bg-amber-600" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="shield-checkmark-outline" size={18} color="white" />
-          <Button.Label>2fa</Button.Label>
-        </Button>
+        <MenuButton iconName="key-outline" buttonLabel="Passwords" color="bg-emerald-600" href="/" />
+        <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" color="bg-amber-600" href="/" />
       </View>
       <View className="flex-row gap-4 ">
-        <Button className="flex-1 gap-2 bg-fuchsia-700" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="warning-outline" size={18} color="white" />
-          <Button.Label>Data leaks</Button.Label>
-        </Button>
-        <Button className="flex-1 gap-2 bg-red-700" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="flask-outline" size={18} color="white" />
-          <Button.Label>Tester</Button.Label>
-        </Button>
+        <MenuButton iconName="warning-outline" buttonLabel="Data leaks" color="bg-fuchsia-700" href="/" />
+        <MenuButton iconName="flask-outline" buttonLabel="Tester" color="bg-red-700" href="/" />
       </View>
       <View className="flex-row gap-4 mt-auto">
-        <Button className="flex-1 gap-2 bg-red-500" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="person-outline" size={18} color="white" />
-          <Button.Label>Profile Picker</Button.Label>
-        </Button>
-        <Button className="flex-1 gap-2 bg-sky-500" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }}>
-          <Ionicons name="settings-outline" size={18} color="white" />
-          <Button.Label>Settings</Button.Label>
-        </Button>
+        <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="bg-red-500" href="/" />
+        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="bg-sky-500" href="/" />
       </View>
     </View>
   );
