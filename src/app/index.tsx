@@ -9,7 +9,7 @@ export default function HomeScreen(): JSX.Element {
         <Typography.Heading type="h2">Another Password Manager</Typography.Heading>
       </View>
       <View className="flex-row gap-4">
-        <MenuButton iconName="key-outline" buttonLabel="Passwords" color="emerald" href="/" />
+        <MenuButton iconName="key-outline" buttonLabel="Passwords" color="emerald" href="/start_screen" />
         <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" color="amber" href="/" />
       </View>
       <View className="flex-row gap-4 ">
@@ -18,7 +18,7 @@ export default function HomeScreen(): JSX.Element {
       </View>
       <View className="flex-row gap-4 mt-auto">
         <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="red" href="/" />
-        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="sky" href="/" />
+        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="sky" href="/settings" />
       </View>
     </View>
   );
