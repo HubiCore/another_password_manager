@@ -12,7 +12,7 @@ type MenuButtonParams = {
 
 export default function MenuButton({ iconName, buttonLabel, href, color }: MenuButtonParams) {
   return (
-    <Link href={href} asChild>
+    <Link href={href} push asChild>
       <GlassButton label={buttonLabel} icon={iconName} color={color} />
     </Link>
   )
