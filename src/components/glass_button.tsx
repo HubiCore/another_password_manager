@@ -58,7 +58,6 @@ const iconColors = {
   white: "#ffffff",
 } as const;
 
-// zwykłe Omit zlewa unię po feedbackVariant, więc omijamy każdy jej człon osobno
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 type Props = DistributiveOmit<ButtonRootProps, "children" | "background" | "animation" | "feedbackVariant"> &

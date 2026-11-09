@@ -6,13 +6,14 @@ function CustomDrawer(_props: DrawerContentComponentProps) {
   return (
     <DrawerContentScrollView className="bg-black" contentContainerStyle={{ backgroundColor: "#000", flexGrow: 1 }}>
       <View className="gap-2 p-4">
-        <MenuButton iconName="home" buttonLabel="Home" href="/start_screen" />
-        <MenuButton iconName="key-outline" buttonLabel="Passwords" color="emerald" href="/start_screen" />
-        <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" color="amber" href="/" />
-        <MenuButton iconName="warning-outline" buttonLabel="Data leaks" color="fuchsia" href="/" />
-        <MenuButton iconName="flask-outline" buttonLabel="Tester" color="red" href="/" />
-        <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="red" href="/" />
-        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="sky" href="/settings" />
+        <MenuButton iconName="home" buttonLabel="Home" href="/" color="sky" />
+        <MenuButton iconName="key-outline" buttonLabel="Passwords" href="/" color="emerald" />
+        <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" href="/" color="amber" />
+        <MenuButton iconName="warning-outline" buttonLabel="Data leaks" href="/" color="fuchsia" />
+        <MenuButton iconName="flask-outline" buttonLabel="Tester" href="/" color="red" />
+        <MenuButton iconName="person-outline" buttonLabel="Profile Picker" href="/" color="violet" />
+        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="teal" />
+        <MenuButton iconName="people-outline" buttonLabel="Autorzy" color="orange" />
       </View>
     </DrawerContentScrollView>
   );

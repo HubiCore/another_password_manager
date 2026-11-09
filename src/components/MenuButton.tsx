@@ -5,15 +5,17 @@ import { GlassButton } from "./glass_button"
 type MenuButtonParams = {
   iconName: keyof typeof Ionicons.glyphMap;
   buttonLabel: string;
-  href: Href;
+  href?: Href;
   color?: ComponentProps<typeof GlassButton>["color"];
 }
 
 
 export default function MenuButton({ iconName, buttonLabel, href, color }: MenuButtonParams) {
+  const button = <GlassButton label={buttonLabel} icon={iconName} color={color} />
+  if (!href) return button
   return (
     <Link href={href} asChild>
-      <GlassButton label={buttonLabel} icon={iconName} color={color} />
+      {button}
     </Link>
   )
 }

@@ -14,13 +14,12 @@ export default function RootLayout(): JSX.Element {
           screenOptions={{
             //headerTransparent: true,
             headerStyle: { backgroundColor: "#000", height: 20 },
-            headerTintColor: "#fff",
-            headerTitleStyle: { color: "#fff" },
+            //headerTintColor: "#fff",
+            //headerTitleStyle: { color: "#fff" },
           }}
         >
           <Drawer.Screen name="index" options={{ title: "" }} />
-          <Drawer.Screen name="start_screen" options={{ title: "" }} />
-          <Drawer.Screen name="settings" options={{ title: "Ustawienia" }} />
+          <Drawer.Screen name="OldStartScreen" options={{ title: "" }} />
         </Drawer>
       </HeroUINativeProvider>
     </GestureHandlerRootView>
