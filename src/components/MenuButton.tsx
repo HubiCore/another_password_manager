@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons"
 import { Link, type Href } from "expo-router"
 import type { ComponentProps } from "react"
-import { GlassButton } from "./glass_button"
+import { GlassButton } from "./GlassButton"
 type MenuButtonParams = {
   iconName: keyof typeof Ionicons.glyphMap;
   buttonLabel: string;
