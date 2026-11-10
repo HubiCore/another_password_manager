@@ -1,0 +1,25 @@
+import MenuButton from "@/components/MenuButton";
+import { Typography } from "heroui-native";
+import type { JSX } from "react";
+import { View } from "react-native";
+export default function OldStartScreen(): JSX.Element {
+  return (
+    <View className="flex-1 gap-2 bg-background justify-start gap-4 px-6 pt-20 pb-12">
+      <View className="flex-row">
+        <Typography.Heading type="h2">Another Password Manager</Typography.Heading>
+      </View>
+      <View className="flex-row gap-4">
+        <MenuButton iconName="key-outline" buttonLabel="Passwords" color="emerald" href="/" />
+        <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" color="amber" href="/" />
+      </View>
+      <View className="flex-row gap-4 ">
+        <MenuButton iconName="warning-outline" buttonLabel="Data leaks" color="fuchsia" href="/" />
+        <MenuButton iconName="flask-outline" buttonLabel="Tester" color="red" href="/" />
+      </View>
+      <View className="flex-row gap-4 mt-auto">
+        <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="red" href="/" />
+        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="sky" />
+      </View>
+    </View>
+  );
+}
