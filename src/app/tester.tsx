@@ -118,16 +118,6 @@ export default function Tester() {
         }} onPress={ checkHaveIBeenPwned }>
           <Button.Label>Check leaks</Button.Label>
         </Button>
-        <Link href="/" dismissTo asChild>
-          <Button className="flex-1 gap-2 bg-amber-600" animation={{
-            highlight: {
-              backgroundColor: { value: "#000000" },
-              opacity: { value: [0, 0.15] },
-            },
-          }}>
-            <Button.Label>Back</Button.Label>
-          </Button>
-        </Link>
       </View>
     </View>
   )
