@@ -1,13 +1,44 @@
 import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Button, type ButtonRootProps } from "heroui-native";
-import type { ComponentProps, JSX } from "react";
-import { StyleSheet } from "react-native";
-import { tv, type VariantProps } from "tailwind-variants";
+import React, { useMemo } from "react";
+import { Text, StyleSheet } from "react-native";
+import { tv } from "tailwind-variants";
 
+interface GlassButtonContextValue {
+  color: GlassButtonColor
+};
 
+type CreateContextReturn = [
+  React.Provider<GlassButtonContextValue>,
+  () => GlassButtonContextValue
+];
 
-const glassButton = tv({
+function createContext(): CreateContextReturn {
+  const Context = React.createContext<GlassButtonContextValue | undefined>(undefined);
+  Context.displayName = "GlassButtonContext";
+
+  function useContext() {
+    const context = React.useContext(Context);
+
+    if (!context) {
+      const error = new Error("useContext error");
+      error.name = "ContextError";
+      throw error;
+    }
+
+    return context;
+  }
+
+  return [
+    Context.Provider,
+    useContext
+  ]
+}
+
+const [GlassButtonProvider, useGlassButton] = createContext();
+
+const glassButtonColorMap = tv({
   base: "flex-1 gap-2 overflow-hidden border bg-transparent",
   variants: {
     color: {
@@ -31,6 +62,8 @@ const glassButton = tv({
   },
   defaultVariants: { color: "white" },
 });
+
+export type GlassButtonColor = keyof typeof glassButtonColorMap.variants.color;
 
 const pressAnimation = {
   highlight: {
@@ -58,37 +91,63 @@ const iconColors = {
   white: "#ffffff",
 } as const;
 
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+type ButtonParams = { color?: GlassButtonColor }
+type Props = Omit<ButtonRootProps, "feedbackVariant"> & ButtonParams;
 
-type Props = DistributiveOmit<ButtonRootProps, "children" | "background" | "animation" | "feedbackVariant"> &
-  VariantProps<typeof glassButton> & {
-    label: string;
-    icon: ComponentProps<typeof Ionicons>["name"];
-  };
+export function GlassButton({ color = "white", className, children, ...rest }: Props) {
+  const contextValue = useMemo(
+    () => ({
+      color
+    } as GlassButtonContextValue),
+    [color]
+  );
 
-export function GlassButton({
-  label,
-  icon,
-  color = "white",
-  className,
-  ...rest
-}: Props): JSX.Element {
   return (
-    <Button
-      className={glassButton({ color, className })}
-      animation={pressAnimation}
-      background={
-        <BlurView
-          intensity={40}
-          tint="dark"
-          pointerEvents="none"
-          style={StyleSheet.absoluteFill}
-        />
-      }
-      {...rest}
-    >
-      <Ionicons name={icon} size={18} color={iconColors[color]} />
-      <Button.Label style={{ color: iconColors[color] }}>{label}</Button.Label>
-    </Button>
+    <GlassButtonProvider value={contextValue}>
+      <Button
+        className={glassButtonColorMap({ color, className })}
+        animation={pressAnimation}
+        background={
+          <BlurView
+            intensity={40}
+            tint="dark"
+            pointerEvents="none"
+            style={StyleSheet.absoluteFill}
+          />
+        }
+        {...rest}
+      >
+        { children }
+      </Button>
+    </GlassButtonProvider>
   );
 }
+
+type GlassButtonLabelParams = {
+  buttonLabel: string;
+}
+
+function Label({ buttonLabel } : GlassButtonLabelParams) {
+  const { color } = useGlassButton();
+
+  return (
+    <Text style={{ color: iconColors[color] }}>
+      {buttonLabel}
+    </Text>
+  )
+}
+
+type GlassButtonIconParams = {
+  iconName: keyof typeof Ionicons.glyphMap;
+}
+
+function Icon({ iconName }: GlassButtonIconParams) {
+  const { color } = useGlassButton();
+
+  return (
+    <Ionicons name={iconName} size={18} color={iconColors[color]} />
+  )
+}
+
+GlassButton.Label = Label;
+GlassButton.Icon = Icon;

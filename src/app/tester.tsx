@@ -1,8 +1,8 @@
 import { View } from "react-native"
-import { Button, TextField, Label, Input, Description, Typography } from "heroui-native"
-import { Link } from "expo-router"
+import { TextField, Label, Input, Description, Typography } from "heroui-native"
 import { useState } from "react"
 import { sha1 } from "js-sha1"
+import { GlassButton } from "@/components/GlassButton";
 
 function minLen(val: string) : boolean { return val.length > 7; }
 function hasCapital(val: string) : boolean { return val.toLowerCase() != val; }
@@ -110,14 +110,9 @@ export default function Tester() {
         : <></>
       }
       <View className="flex-row gap-4 mt-auto">
-        <Button className="flex-1 gap-2 bg-sky-600" animation={{
-          highlight: {
-            backgroundColor: { value: "#000000" },
-            opacity: { value: [0, 0.15] },
-          },
-        }} onPress={ checkHaveIBeenPwned }>
-          <Button.Label>Check leaks</Button.Label>
-        </Button>
+        <GlassButton color="sky" onPress={ checkHaveIBeenPwned }>
+          <GlassButton.Label buttonLabel="Check leaks" />
+        </GlassButton>
       </View>
     </View>
   )
