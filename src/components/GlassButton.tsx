@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Button, type ButtonRootProps } from "heroui-native";
 import React, { useMemo } from "react";
-import { Text, StyleSheet } from "react-native";
+import { Text, StyleSheet, TextProps } from "react-native";
 import { tv } from "tailwind-variants";
 
 interface GlassButtonContextValue {
@@ -91,10 +91,9 @@ const iconColors = {
   white: "#ffffff",
 } as const;
 
-type ButtonParams = { color?: GlassButtonColor }
-type Props = Omit<ButtonRootProps, "feedbackVariant"> & ButtonParams;
+type GlassButtonProps = Omit<ButtonRootProps, "feedbackVariant"> & { color?: GlassButtonColor };
 
-export function GlassButton({ color = "white", className, children, ...rest }: Props) {
+export function GlassButton({ color = "white", className, children, ...rest }: GlassButtonProps) {
   const contextValue = useMemo(
     () => ({
       color
@@ -123,29 +122,25 @@ export function GlassButton({ color = "white", className, children, ...rest }: P
   );
 }
 
-type GlassButtonLabelParams = {
-  buttonLabel: string;
-}
+type GlassButtonLabelProps = Omit<TextProps, "ref"> & { buttonLabel: string; }
 
-function Label({ buttonLabel } : GlassButtonLabelParams) {
+function Label({ buttonLabel, style, ...rest } : GlassButtonLabelProps) {
   const { color } = useGlassButton();
 
   return (
-    <Text style={{ color: iconColors[color] }}>
+    <Text style={{ ...style, color: iconColors[color] }} {...rest}>
       {buttonLabel}
     </Text>
   )
 }
 
-type GlassButtonIconParams = {
-  iconName: keyof typeof Ionicons.glyphMap;
-}
+type GlassButtonIconProps = TextProps & { iconName: keyof typeof Ionicons.glyphMap; size?: number }
 
-function Icon({ iconName }: GlassButtonIconParams) {
+function Icon({ iconName, size, ...rest }: GlassButtonIconProps) {
   const { color } = useGlassButton();
 
   return (
-    <Ionicons name={iconName} size={18} color={iconColors[color]} />
+    <Ionicons name={iconName} size={size ?? 18} color={iconColors[color]} {...rest} />
   )
 }
 
