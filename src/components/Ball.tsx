@@ -9,6 +9,7 @@ type BallProps = ViewProps & {
   arena: { width: number; height: number }
   paddle: RefObject<Rect | null>
   speed?: number
+  onPaddleHit?: () => void
 }
 
 export default function Ball({
@@ -17,10 +18,13 @@ export default function Ball({
   arena,
   paddle,
   speed = 300,
+  onPaddleHit,
   style,
   ...rest
 }: BallProps) {
   const pos = useRef(new Animated.ValueXY()).current
+  const onHitRef = useRef(onPaddleHit)
+  onHitRef.current = onPaddleHit
 
   useEffect(() => {
     if (arena.width === 0 || arena.height === 0) return
@@ -56,6 +60,7 @@ export default function Ball({
         //kąt 
         const hit = (x + size / 2 - (p.x + p.width / 2)) / (p.width / 2)
         vx = hit * speed
+        onHitRef.current?.()
       }
 
       //jak wypada to piłka wraca 
