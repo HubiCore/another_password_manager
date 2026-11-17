@@ -13,7 +13,7 @@ export default function CustomDrawer() {
         <MenuButton iconName="flask-outline" buttonLabel="Tester" color="red" />
         <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="violet" />
         <MenuButton iconName="settings-outline" buttonLabel="Settings" color="teal" />
-        <MenuButton iconName="people-outline" buttonLabel="Autorzy" color="orange" />
+        <MenuButton iconName="people-outline" buttonLabel="Autorzy" href="/Authors" color="orange" />
       </View>
     </DrawerContentScrollView>
   );
