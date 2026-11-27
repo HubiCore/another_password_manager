@@ -10,7 +10,8 @@ export default function CustomDrawer() {
         <MenuButton iconName="key-outline" buttonLabel="Passwords" href="/tester" color="emerald" />
         <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" href="/2fa" color="amber" />
         <MenuButton iconName="warning-outline" buttonLabel="Data leaks" href="/news" color="fuchsia" />
-        <MenuButton iconName="flask-outline" buttonLabel="Tester" color="red" />        <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="violet" />
+        <MenuButton iconName="flask-outline" buttonLabel="Tester" color="red" />
+        <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="violet" />
         <MenuButton iconName="settings-outline" buttonLabel="Settings" color="teal" />
         <MenuButton iconName="people-outline" buttonLabel="Authors" href="/Authors" color="orange" />
       </View>

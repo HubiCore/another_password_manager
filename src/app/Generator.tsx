@@ -1,10 +1,13 @@
 import { Ionicons } from "@expo/vector-icons"
+import { useState } from "react"
 import { Text, View } from "react-native"
 import { Input } from 'heroui-native';
 import { GlassButton } from "@/components/GlassButton";
+import { QrScannerButton } from "@/components/QrScannerButton";
 
 export default function Generator() {
-  const load = () => {
+  const [value, setValue] = useState("")
+  const code = () => {
   }
 
   return (
@@ -13,15 +16,13 @@ export default function Generator() {
         <Text className="flex-9 text-white mx-2 text-4xl font-bold self-center">
           Co byś zrobił?
         </Text>
-
       </View>
-      <Input placeholder="Enter your email" />;
-      <GlassButton color="sky" onPress={null}>
+      <Input placeholder="Wklej kod" value={value} onChangeText={setValue} />
+      <GlassButton color="sky" className="flex-none h-[50px]" onPress={code}>
         <GlassButton.Label buttonLabel="Potwierdź" />
       </GlassButton>
-      <GlassButton color="sky" onPress={null}>
-        <GlassButton.Label buttonLabel="Aparat" />
-      </GlassButton>
+      <QrScannerButton onScan={setValue} />
     </View >
+
   );
 }
