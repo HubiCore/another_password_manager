@@ -18,6 +18,9 @@ export default function NewsDetails() {
 
   const load = useCallback(async () => {
     const requestId = ++lastRequest.current;
+    setLoading(true);
+    setError(null);
+
     try {
       const data = await api.getNews(id);
       if (requestId !== lastRequest.current) return;
@@ -31,9 +34,9 @@ export default function NewsDetails() {
         setLoading(false);
       }
     }
-  }, []);
+  }, [id]);
 
-  useEffect(() => void load(), []);
+  useEffect(() => void load(), [load]);
 
   let content;
 
@@ -51,7 +54,7 @@ export default function NewsDetails() {
     content = (
       <ScrollView className="flex flex-col m-2">
         <View className="flex flex-col items-center">
-          <Text className="text-white text-5xl font-extrabold">
+          <Text className="text-white text-center text-5xl font-extrabold">
             {newsDetails?.title.toUpperCase()}
           </Text>
           <Text className="text-white text-base">

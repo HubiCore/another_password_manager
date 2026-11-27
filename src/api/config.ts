@@ -2,7 +2,7 @@ import Constants from "expo-constants";
 import { Platform } from "react-native";
 
 // TODO: ustawić jakiś port
-const API_PORT = 3000;
+const API_PORT = 8080;
 
 function detectDevHost(): string | null {
   const hostUri = Constants.expoConfig?.hostUri;
