@@ -1,19 +1,25 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState, useRef, useCallback } from "react";
-import { FlatList, View, Text, ActivityIndicator, Pressable } from "react-native";
+import { FlatList, View, Text, ActivityIndicator } from "react-native";
 
-import { api } from "../api/client";
-import { NewsType } from "../api/types";
+import { api } from "@/api/client";
+import { NewsDetailsType } from "@/api/types";
+import { useRouter } from "expo-router";
+import { GlassButton } from "@/components/GlassButton";
 
 export default function NewsScreen() {
-  const [newsList, setNews] = useState<NewsType[]>([]);
+  const [newsList, setNews] = useState<NewsDetailsType[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const lastRequest = useRef(0);
 
+  const router = useRouter();
+
   const load = useCallback(async () => {
     const requestId = ++lastRequest.current;
+    setLoading(true);
+    setError(null);
+
     try {
       const data = await api.listNews();
       if (requestId !== lastRequest.current) return;
@@ -31,51 +37,59 @@ export default function NewsScreen() {
 
   useEffect(() => void load(), [])
 
-  let child;
+  let children;
 
   if (error) {
-    child = (
+    children = (
       <Text className="text-red-500 self-center font-bold text-xl mt-5">
         {error}
       </Text>
     );
   } else if (loading) {
-    child = (
+    children = (
       <ActivityIndicator size="large" />
     );
   } else {
-    child = (
+    children = (
       <FlatList
         data={newsList}
         renderItem={({ item }) => (
-          <View className="border-2 border-sky-600 rounded-md p-3 m-1">
-            <Text className="text-white text-lg font-semibold self-center">
-              {item.contents.toUpperCase()}
+          <GlassButton
+            onPress={() => {
+              router.navigate(`/news/NewsDetails?id=${item.id}`);
+            }}
+            className="flex-col justify-start items-start my-1 h-auto"
+          >
+            <Text className="text-white text-3xl font-bold mt-6 ml-2">
+              {item.title.toUpperCase()}
             </Text>
-            <Text className="text-white self-center">
+            <Text className="text-white ml-2">
               Autor: {item.author}
             </Text>
-          </View>
+            <Text className="text-white mb-6 ml-2">
+              {item.synopsis}
+            </Text>
+          </GlassButton>
         )}
       />
     );
   }
 
   return (
-    <View className="flex-1 bg-background justify-start gap-4 px-4 pt-10 pb-12">
+    <View className="flex-1 bg-background justify-start gap-4 px-4 pt-10">
       <View className="flex flex-row m-2">
         <Text className="flex-9 text-white mx-2 text-4xl font-bold self-center">
           Real fake news
         </Text>
-        <Ionicons
-          className="flex-1"
-          size={30}
-          color="#ffffff"
-          name="refresh"
+        <GlassButton
+          color="white"
+          className="flex-1 h-[65px] w-[65px] rounded-full"
           onPress={() => void load()}
-        />
+        >
+          <GlassButton.Icon size={30} iconName="refresh" />
+        </GlassButton>
       </View>
-      {child}
+      {children}
     </View>
   );
 }

@@ -1,5 +1,5 @@
 import { API_BASE } from "./config";
-import { NewsType } from "./types";
+import { NewsDetailsType, NewsFullType } from "./types";
 
 const TIMEOUT_MS = 8000;
 
@@ -51,6 +51,9 @@ async function request<T>(path: string, { method = "GET", body }: RequestOptions
 
 export const api = {
   listNews() {
-    return request<NewsType[]>("/news", { method: "GET" });
+    return request<NewsDetailsType[]>("/news", { method: "GET" });
+  },
+  getNews(id: string) {
+    return request<NewsFullType>(`/news/${id}`);
   }
 }
