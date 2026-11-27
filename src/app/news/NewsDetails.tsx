@@ -54,7 +54,7 @@ export default function NewsDetails() {
     content = (
       <ScrollView className="flex flex-col m-2">
         <View className="flex flex-col items-center">
-          <Text className="text-white text-center text-5xl font-extrabold">
+          <Text className="text-white text-center text-5xl leading-[60px] font-extrabold">
             {newsDetails?.title.toUpperCase()}
           </Text>
           <Text className="text-white text-base">
