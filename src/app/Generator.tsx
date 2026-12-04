@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons"
+import { router, useLocalSearchParams } from "expo-router"
 import { useState } from "react"
 import { Text, View } from "react-native"
 import { Input } from 'heroui-native';
@@ -6,8 +7,16 @@ import { GlassButton } from "@/components/GlassButton";
 import { QrScannerButton } from "@/components/QrScannerButton";
 
 export default function Generator() {
+  const { id } = useLocalSearchParams<{ id?: string }>()
+  const [name, setName] = useState("")
   const [value, setValue] = useState("")
-  const code = () => {
+
+  const confirm = () => {
+    if (!name.trim() || !value.trim()) return
+    const params = { id, name: name.trim(), code: value.trim() }
+    setName("")
+    setValue("")
+    router.navigate({ pathname: "/2fa", params })
   }
 
   return (
@@ -17,8 +26,9 @@ export default function Generator() {
           Co byś zrobił?
         </Text>
       </View>
-      <Input placeholder="Wklej kod" value={value} onChangeText={setValue} />
-      <GlassButton color="sky" className="flex-none h-[50px]" onPress={code}>
+      <Input placeholder="Podaj nazwę" value={name} onChangeText={setName} />
+      <Input secureTextEntry placeholder="Wklej kod" value={value} onChangeText={setValue} />
+      <GlassButton color="sky" className="flex-none h-[50px]" onPress={confirm}>
         <GlassButton.Label buttonLabel="Potwierdź" />
       </GlassButton>
       <QrScannerButton onScan={setValue} />
