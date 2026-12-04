@@ -1,43 +1,18 @@
 import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Button, type ButtonRootProps } from "heroui-native";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { Text, StyleSheet, TextProps } from "react-native";
 import { tv } from "tailwind-variants";
+
 import { GlassClassNameColors, GlassColorsType, GlassIconColors } from "./Colors";
+import { createContext } from "@/components/GenericContext";
 
 interface GlassButtonContextValue {
   color: GlassColorsType
 };
 
-type CreateContextReturn = [
-  React.Provider<GlassButtonContextValue>,
-  () => GlassButtonContextValue
-];
-
-function createContext(): CreateContextReturn {
-  const Context = React.createContext<GlassButtonContextValue | undefined>(undefined);
-  Context.displayName = "GlassButtonContext";
-
-  function useContext() {
-    const context = React.useContext(Context);
-
-    if (!context) {
-      const error = new Error("useContext error");
-      error.name = "ContextError";
-      throw error;
-    }
-
-    return context;
-  }
-
-  return [
-    Context.Provider,
-    useContext
-  ]
-}
-
-const [GlassButtonProvider, useGlassButton] = createContext();
+const [GlassButtonProvider, useGlassButton] = createContext<GlassButtonContextValue>("GlassButtonContext");
 
 const glassButtonColorMap = tv({
   base: "flex-1 gap-2 overflow-hidden border bg-transparent",
