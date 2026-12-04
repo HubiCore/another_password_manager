@@ -4,7 +4,8 @@ import { Typography } from "heroui-native";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import MenuButton from "./MenuButton";
-
+import ProgressBar from "./ProgressBar";
+import { GlassClassNameColors, GlassColorsType } from "./Colors";
 type PassProps = {
   id: string;
   name?: string;
@@ -12,6 +13,11 @@ type PassProps = {
 };
 
 const PERIOD = 30;
+const BAR_COLORS = (Object.keys(GlassClassNameColors) as GlassColorsType[]).filter((c) => c !== "white");
+
+function randomColor(): GlassColorsType {
+  return BAR_COLORS[Math.floor(Math.random() * BAR_COLORS.length)];
+}
 const B32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 // Przyjmuje sam sekret albo cały adres otpauth://... z kodu QR
@@ -62,10 +68,16 @@ export function totp(secret: string, time: number, digits = 6, period = PERIOD):
 
 function TotpCode({ secret }: { secret: string }) {
   const [now, setNow] = useState(() => Date.now());
+  const [color] = useState(randomColor);
 
   useEffect(() => {
-    const interval = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(interval);
+    let timeout: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setNow(Date.now());
+      timeout = setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+    tick();
+    return () => clearTimeout(timeout);
   }, []);
 
   const code = totp(secret, now);
@@ -77,9 +89,12 @@ function TotpCode({ secret }: { secret: string }) {
   const secondsLeft = PERIOD - (Math.floor(now / 1000) % PERIOD);
 
   return (
-    <View className="flex-row justify-between items-center">
-      <Typography.Paragraph selectable style={{ fontSize: 28 }}>{code}</Typography.Paragraph>
-      <Typography.Paragraph style={{ fontSize: 20 }}>{secondsLeft} s</Typography.Paragraph>
+    <View className="gap-2">
+      <View className="flex-row justify-between items-center">
+        <Typography.Paragraph selectable style={{ fontSize: 28 }}>{code}</Typography.Paragraph>
+        <Typography.Paragraph style={{ fontSize: 20 }}>{secondsLeft} s</Typography.Paragraph>
+      </View>
+      <ProgressBar progress={(secondsLeft - 1) / PERIOD} color={color} />
     </View>
   );
 }

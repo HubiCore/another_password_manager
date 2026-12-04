@@ -2,6 +2,7 @@ import { View } from "react-native"
 import { useState } from "react"
 import { useLocalSearchParams } from "expo-router"
 import { GlassButton } from "@/components/GlassButton"
+import ProgressBar from "@/components/ProgressBar"
 import Pass from "@/components/Pass"
 
 export default function TwoFA() {
@@ -20,15 +21,17 @@ export default function TwoFA() {
           <GlassButton.Label buttonLabel="Dodaj kod" />
         </GlassButton>
       </View>
-
-      {Array.from({ length: count }, (_, index) => String(index)).map((passId) => (
-        <Pass
-          key={passId}
-          id={passId}
-          name={passId === id ? name : undefined}
-          code={passId === id ? code : undefined}
-        />
-      ))}
-    </View>
+      {
+        Array.from({ length: count }, (_, index) => String(index)).map((passId) => (
+          <Pass
+            key={passId}
+            id={passId}
+            name={passId === id ? name : undefined}
+            code={passId === id ? code : undefined}
+          />
+        ))
+      }
+    </View >
   )
 }
+<ProgressBar progress={1} ></ProgressBar>
