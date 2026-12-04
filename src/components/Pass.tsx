@@ -20,7 +20,6 @@ function randomColor(): GlassColorsType {
 }
 const B32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
-// Przyjmuje sam sekret albo cały adres otpauth://... z kodu QR
 function extractSecret(input: string): string {
   if (!input.startsWith("otpauth://")) return input;
   const match = input.match(/[?&]secret=([^&]+)/i);
@@ -104,9 +103,9 @@ export default function Pass({ id, name, code }: PassProps) {
     return (
       <View
         style={{
-          backgroundColor: "#2b2b28",
+          backgroundColor: "transparent",
           borderWidth: 1,
-          borderColor: "#000000",
+          borderColor: "transparent",
           borderRadius: 12,
           paddingHorizontal: 12,
           paddingVertical: 8,
@@ -122,9 +121,9 @@ export default function Pass({ id, name, code }: PassProps) {
   return (
     <View
       style={{
-        backgroundColor: "#2b2b28",
+        backgroundColor: "tranparent",
         borderWidth: 1,
-        borderColor: "#000000",
+        borderColor: "transparent",
         borderRadius: 12,
         paddingHorizontal: 12,
         paddingVertical: 10,
@@ -132,6 +131,7 @@ export default function Pass({ id, name, code }: PassProps) {
     >
       <Typography.Paragraph style={{ fontSize: 16 }}>{name}</Typography.Paragraph>
       <TotpCode secret={code} />
+      <View className="w-full h-1 mt-2 rounded-full bg-white/40" />
     </View>
   );
 }

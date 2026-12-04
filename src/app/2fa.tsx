@@ -1,5 +1,5 @@
 import { View } from "react-native"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useLocalSearchParams } from "expo-router"
 import { GlassButton } from "@/components/GlassButton"
 import ProgressBar from "@/components/ProgressBar"
@@ -8,6 +8,14 @@ import Pass from "@/components/Pass"
 export default function TwoFA() {
   const [count, setCount] = useState(0)
   const { id, name, code } = useLocalSearchParams<{ id?: string; name?: string; code?: string }>()
+
+  // Parametry trasy niosą tylko ostatnio dodany kod, więc zbieramy wszystkie w stanie
+  const [saved, setSaved] = useState<Record<string, { name: string; code: string }>>({})
+
+  useEffect(() => {
+    if (!id || !name || !code) return
+    setSaved((prev) => ({ ...prev, [id]: { name, code } }))
+  }, [id, name, code])
 
   const handleAddPass = () => {
     setCount((prev) => prev + 1)
@@ -26,8 +34,8 @@ export default function TwoFA() {
           <Pass
             key={passId}
             id={passId}
-            name={passId === id ? name : undefined}
-            code={passId === id ? code : undefined}
+            name={saved[passId]?.name}
+            code={saved[passId]?.code}
           />
         ))
       }
