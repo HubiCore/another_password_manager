@@ -35,20 +35,14 @@ export default function NewsScreen() {
     }
   }, []);
 
-  useEffect(() => void load(), [])
+  useEffect(() => void load(), []);
 
   let children;
 
   if (error) {
-    children = (
-      <Text className="text-red-500 self-center font-bold text-xl mt-5">
-        {error}
-      </Text>
-    );
+    children = <Text className="text-red-500 self-center font-bold text-xl mt-5">{error}</Text>;
   } else if (loading) {
-    children = (
-      <ActivityIndicator size="large" />
-    );
+    children = <ActivityIndicator size="large" />;
   } else {
     children = (
       <FlatList
@@ -63,12 +57,8 @@ export default function NewsScreen() {
             <Text className="text-white text-3xl font-bold mt-6 ml-2">
               {item.title.toUpperCase()}
             </Text>
-            <Text className="text-white ml-2">
-              Autor: {item.author}
-            </Text>
-            <Text className="text-white mb-6 ml-2">
-              {item.synopsis}
-            </Text>
+            <Text className="text-white ml-2">Autor: {item.author}</Text>
+            <Text className="text-white mb-6 ml-2">{item.synopsis}</Text>
           </GlassButton>
         )}
       />

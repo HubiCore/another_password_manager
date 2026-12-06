@@ -1,44 +1,41 @@
-import { useCallback, useRef, useState } from "react"
-import { Text, View, type LayoutChangeEvent } from "react-native"
-import DescriptionArea from "@/components/DescriptionArea"
-import Racket from "@/components/Racket"
-import Ball, { type Rect } from "@/components/Ball"
+import { useCallback, useRef, useState } from "react";
+import { Text, View, type LayoutChangeEvent } from "react-native";
+import DescriptionArea from "@/components/DescriptionArea";
+import Racket from "@/components/Racket";
+import Ball, { type Rect } from "@/components/Ball";
 
-const PADDLE_WIDTH = 160
-const PADDLE_HEIGHT = 20
-const PADDLE_BOTTOM = 20
-const TEXTS = ["Hubert Stojek", "Marcin Majchrzyk", "Michał Nowakowski"]
+const PADDLE_WIDTH = 160;
+const PADDLE_HEIGHT = 20;
+const PADDLE_BOTTOM = 20;
+const TEXTS = ["Hubert Stojek", "Marcin Majchrzyk", "Michał Nowakowski"];
 
 export default function HomeScreen() {
-  const [arena, setArena] = useState({ width: 0, height: 0 })
+  const [arena, setArena] = useState({ width: 0, height: 0 });
 
-  const [textIndex, setTextIndex] = useState(0)
+  const [textIndex, setTextIndex] = useState(0);
 
-  const paddle = useRef<Rect | null>(null)
+  const paddle = useRef<Rect | null>(null);
 
-  const onPaddleHit = useCallback(
-    () => setTextIndex((i) => (i + 1) % TEXTS.length),
-    []
-  )
+  const onPaddleHit = useCallback(() => setTextIndex((i) => (i + 1) % TEXTS.length), []);
 
   const onArenaLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout
-    setArena({ width, height })
+    const { width, height } = e.nativeEvent.layout;
+    setArena({ width, height });
     paddle.current = {
       x: (width - PADDLE_WIDTH) / 2,
       y: height - PADDLE_BOTTOM - PADDLE_HEIGHT,
       width: PADDLE_WIDTH,
       height: PADDLE_HEIGHT,
-    }
-  }
+    };
+  };
 
   const onPaddleMove = useCallback(
     (dx: number) => {
-      if (!paddle.current) return
-      paddle.current.x = (arena.width - PADDLE_WIDTH) / 2 + dx
+      if (!paddle.current) return;
+      paddle.current.x = (arena.width - PADDLE_WIDTH) / 2 + dx;
     },
     [arena.width]
-  )
+  );
 
   return (
     <View style={{ flex: 1 }}>
@@ -74,5 +71,5 @@ export default function HomeScreen() {
         />
       </View>
     </View>
-  )
+  );
 }

@@ -1,14 +1,14 @@
-import { Ionicons } from "@expo/vector-icons"
-import { Link, type Href } from "expo-router"
-import { GlassButton } from "./GlassButton"
-import type { GlassColorsType } from "./Colors"
+import { Ionicons } from "@expo/vector-icons";
+import { Link, type Href } from "expo-router";
+import { GlassButton } from "./GlassButton";
+import type { GlassColorsType } from "./Colors";
 
 export type MenuButtonParams = {
   iconName: keyof typeof Ionicons.glyphMap;
   buttonLabel: string;
   href?: Href;
   color?: GlassColorsType;
-}
+};
 
 export default function MenuButton({ iconName, buttonLabel, href, color }: MenuButtonParams) {
   return (
@@ -18,5 +18,5 @@ export default function MenuButton({ iconName, buttonLabel, href, color }: MenuB
         <GlassButton.Icon iconName={iconName} />
       </GlassButton>
     </Link>
-  )
+  );
 }

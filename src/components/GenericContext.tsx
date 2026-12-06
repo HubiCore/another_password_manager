@@ -1,9 +1,6 @@
-import React from "react"
+import React from "react";
 
-export type GenericContextReturn<T> = [
-  React.Provider<T>,
-  () => T
-];
+export type GenericContextReturn<T> = [React.Provider<T>, () => T];
 
 export function createContext<T>(name: string): GenericContextReturn<T> {
   const Context = React.createContext<T | undefined>(undefined);
@@ -21,8 +18,5 @@ export function createContext<T>(name: string): GenericContextReturn<T> {
     return context;
   }
 
-  return [
-    Context.Provider,
-    useContext
-  ]
+  return [Context.Provider, useContext];
 }

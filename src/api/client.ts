@@ -35,7 +35,7 @@ async function request<T>(path: string, { method = "GET", body }: RequestOptions
     throw new ApiError(
       timedOut
         ? `Serwer nie odpowiedział w ${TIMEOUT_MS / 1000} s. Sprawdź adres: ${API_BASE}`
-        : `Brak połączenia z ${API_BASE}.`,
+        : `Brak połączenia z ${API_BASE}.`
     );
   } finally {
     clearTimeout(timer);
@@ -45,7 +45,7 @@ async function request<T>(path: string, { method = "GET", body }: RequestOptions
     const text = await res.text().catch(() => "");
     throw new ApiError(`HTTP ${res.status}: ${text || res.statusText}`, res.status);
   }
-  
+
   return (await res.json()) as T;
 }
 
@@ -55,5 +55,5 @@ export const api = {
   },
   getNews(id: string) {
     return request<NewsFullType>(`/news/${id}`);
-  }
-}
+  },
+};

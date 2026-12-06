@@ -12,11 +12,11 @@ const uniwindConfig = withUniwindConfig(config, {
 // które nie eksportują AssetRegistry. Przez to expo-asset (ładowanie czcionek
 // ikon) dostaje undefined. Dla tych paczek zostawiamy zwykły react-native.
 const { resolve: metroResolve } = require("node:module").createRequire(
-  require.resolve("metro/package.json"),
+  require.resolve("metro/package.json")
 )("metro-resolver");
 const uniwindResolveRequest = uniwindConfig.resolver.resolveRequest;
 const SKIP_UNIWIND = ["expo-asset", "expo-font"].map(
-  (name) => `${path.sep}node_modules${path.sep}${name}${path.sep}`,
+  (name) => `${path.sep}node_modules${path.sep}${name}${path.sep}`
 );
 
 uniwindConfig.resolver.resolveRequest = (context, moduleName, platform) => {

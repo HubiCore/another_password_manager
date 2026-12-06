@@ -41,15 +41,9 @@ export default function NewsDetails() {
   let content;
 
   if (error !== null) {
-    content = (
-      <Text className="text-red-500 self-center font-bold text-xl mt-5">
-        {error}
-      </Text>
-    )
+    content = <Text className="text-red-500 self-center font-bold text-xl mt-5">{error}</Text>;
   } else if (loading) {
-    content = (
-      <ActivityIndicator size="large" />
-    )
+    content = <ActivityIndicator size="large" />;
   } else {
     content = (
       <ScrollView className="flex flex-col m-2">
@@ -57,15 +51,11 @@ export default function NewsDetails() {
           <Text className="text-white text-center text-5xl leading-[60px] font-extrabold">
             {newsDetails?.title.toUpperCase()}
           </Text>
-          <Text className="text-white text-base">
-            Autor: {newsDetails?.author}
-          </Text>
+          <Text className="text-white text-base">Autor: {newsDetails?.author}</Text>
         </View>
-        <Text className="text-white mt-3 font-medium text-base">
-          {newsDetails?.contents}
-        </Text>
+        <Text className="text-white mt-3 font-medium text-base">{newsDetails?.contents}</Text>
       </ScrollView>
-    )
+    );
   }
 
   return (
