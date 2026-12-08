@@ -1,4 +1,4 @@
-import { View } from "react-native"
+import { ScrollView, View } from "react-native"
 import { useEffect, useState } from "react"
 import { useLocalSearchParams } from "expo-router"
 import { GlassButton } from "@/components/GlassButton"
@@ -22,7 +22,10 @@ export default function TwoFA() {
   }
 
   return (
-    <View className="flex-1 bg-background justify-start gap-4 px-4 pt-20 pb-12">
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="gap-4 px-4 pt-20 pb-12"
+    >
       <View className="flex-row gap-8">
         <GlassButton color="sky" onPress={handleAddPass}>
           <GlassButton.Icon iconName="add-circle-outline" />
@@ -39,7 +42,7 @@ export default function TwoFA() {
           />
         ))
       }
-    </View >
+    </ScrollView>
   )
 }
 <ProgressBar progress={1} ></ProgressBar>
