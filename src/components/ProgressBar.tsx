@@ -1,5 +1,5 @@
 import { View, ViewProps, Animated, useAnimatedValue, Easing, StyleSheet } from "react-native";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { tv } from "tailwind-variants";
 
 import { GlassClassNameColors, GlassColorsType } from "@/components/Colors";
@@ -16,14 +16,19 @@ const progressBarColorMap = tv({
 export type ProgressBarParams = ViewProps & { color?: GlassColorsType; progress: number };
 
 export default function ProgressBar({ progress, color, className, ...rest }: ProgressBarParams) {
-  const progressValue = useAnimatedValue(0);
+  const progressValue = useAnimatedValue(progress);
+  const previousProgress = useRef(progress);
 
   useEffect(() => {
+    // Wzrost wartości oznacza nowy cykl: zaczynamy od pełnego paska
+    if (progress > previousProgress.current) progressValue.setValue(1);
+    previousProgress.current = progress;
+
     Animated.timing(progressValue, {
-      easing: Easing.ease,
+      easing: Easing.linear,
       toValue: progress,
       useNativeDriver: true,
-      duration: 500,
+      duration: 1000,
     }).start();
 
     return () => progressValue.stopAnimation();
