@@ -48,7 +48,7 @@ function base32Decode(input: string): Uint8Array {
   return new Uint8Array(out);
 }
 
-export function totp(secret: string, time: number, digits = 6, period = PERIOD): string | null {
+function totp(secret: string, time: number, digits = 6, period = PERIOD): string | null {
   let key: Uint8Array;
   try {
     key = base32Decode(extractSecret(secret));

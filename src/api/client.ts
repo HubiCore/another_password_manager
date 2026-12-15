@@ -3,7 +3,7 @@ import { NewsDetailsType, NewsFullType } from "./types";
 
 const TIMEOUT_MS = 8000;
 
-export class ApiError extends Error {
+class ApiError extends Error {
   status?: number;
   constructor(message: string, status?: number) {
     super(message);
