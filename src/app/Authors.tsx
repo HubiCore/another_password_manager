@@ -66,6 +66,7 @@ export default function HomeScreen() {
           width={PADDLE_WIDTH}
           height={PADDLE_HEIGHT}
           onMove={onPaddleMove}
+          range={Math.max(0, (arena.width - PADDLE_WIDTH) / 2)}
           style={{
             position: "absolute",
             bottom: PADDLE_BOTTOM,

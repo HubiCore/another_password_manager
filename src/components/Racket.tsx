@@ -7,6 +7,8 @@ type RacketProps = ViewProps & {
   color?: string
   borderRadius?: number
   onMove?: (x: number) => void
+  /** max przesunięcie od środka w lewo/prawo (px) */
+  range?: number
 }
 
 export default function Racket({
@@ -15,27 +17,34 @@ export default function Racket({
   color = "#3b82f6",
   borderRadius = 8,
   onMove,
+  range = Infinity,
   style,
   ...rest
 }: RacketProps) {
   const pan = useRef(new Animated.ValueXY()).current
+  const startX = useRef(0)
+  const posX = useRef(0)
+  const rangeRef = useRef(range)
+  rangeRef.current = range
 
   useEffect(() => {
-    const id = pan.x.addListener(({ value }) => onMove?.(value))
+    const id = pan.x.addListener(({ value }) => {
+      posX.current = value
+      onMove?.(value)
+    })
     return () => pan.x.removeListener(id)
   }, [pan, onMove])
 
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
-        pan.extractOffset()
+        startX.current = posX.current
       },
-      onPanResponderMove: Animated.event([null, { dx: pan.x }], {
-        useNativeDriver: false,
-      }),
-      onPanResponderRelease: () => {
-        pan.flattenOffset()
+      onPanResponderMove: (_, g) => {
+        const r = rangeRef.current
+        pan.x.setValue(Math.max(-r, Math.min(r, startX.current + g.dx)))
       },
     })
   ).current
@@ -43,10 +52,11 @@ export default function Racket({
   return (
     <Animated.View
       {...panResponder.panHandlers}
+      hitSlop={{ top: 40, bottom: 40, left: 20, right: 20 }}
       style={[
         { width, height, backgroundColor: color, borderRadius },
         style,
-        { transform: pan.getTranslateTransform() },
+        { transform: [{ translateX: pan.x }] },
       ]}
       {...rest}
     />
