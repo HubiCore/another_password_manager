@@ -26,14 +26,11 @@ export default function Racket({
   const [drag] = useState({ startX: 0, posX: 0, range });
 
   useEffect(() => {
-    // celowa mutacja: PanResponder czyta aktualny range poza renderem
-    // eslint-disable-next-line react-hooks/immutability
     drag.range = range;
   }, [drag, range]);
 
   useEffect(() => {
     const id = pan.x.addListener(({ value }) => {
-      // eslint-disable-next-line react-hooks/immutability
       drag.posX = value;
       onMove?.(value);
     });
@@ -45,7 +42,6 @@ export default function Racket({
       onStartShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
-        // eslint-disable-next-line react-hooks/immutability
         drag.startX = drag.posX;
       },
       onPanResponderMove: (_, g) => {
