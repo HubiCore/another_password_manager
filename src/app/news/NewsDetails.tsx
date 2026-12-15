@@ -16,40 +16,41 @@ export default function NewsDetails() {
 
   const lastRequest = useRef(0);
 
-  const load = useCallback(async () => {
-    const requestId = ++lastRequest.current;
+  // Nowe id to nowe ładowanie: reset w trakcie renderu zamiast w efekcie
+  const [prevId, setPrevId] = useState(id);
+  if (id !== prevId) {
+    setPrevId(id);
     setLoading(true);
     setError(null);
+  }
 
-    try {
-      const data = await api.getNews(id);
-      if (requestId !== lastRequest.current) return;
-      setNewsDetails(data);
-      setError(null);
-    } catch (e) {
-      if (requestId !== lastRequest.current) return;
-      setError((e as Error).message);
-    } finally {
-      if (requestId === lastRequest.current) {
-        setLoading(false);
-      }
-    }
+  const load = useCallback(() => {
+    const requestId = ++lastRequest.current;
+
+    api
+      .getNews(id)
+      .then((data) => {
+        if (requestId !== lastRequest.current) return;
+        setNewsDetails(data);
+        setError(null);
+      })
+      .catch((e: Error) => {
+        if (requestId !== lastRequest.current) return;
+        setError(e.message);
+      })
+      .finally(() => {
+        if (requestId === lastRequest.current) setLoading(false);
+      });
   }, [id]);
 
-  useEffect(() => void load(), [load]);
+  useEffect(() => load(), [load]);
 
   let content;
 
   if (error !== null) {
-    content = (
-      <Text className="text-red-500 self-center font-bold text-xl mt-5">
-        {error}
-      </Text>
-    )
+    content = <Text className="text-red-500 self-center font-bold text-xl mt-5">{error}</Text>;
   } else if (loading) {
-    content = (
-      <ActivityIndicator size="large" />
-    )
+    content = <ActivityIndicator size="large" />;
   } else {
     content = (
       <ScrollView className="flex flex-col m-2">
@@ -57,15 +58,11 @@ export default function NewsDetails() {
           <Text className="text-white text-center text-5xl leading-[60px] font-extrabold">
             {newsDetails?.title.toUpperCase()}
           </Text>
-          <Text className="text-white text-base">
-            Autor: {newsDetails?.author}
-          </Text>
+          <Text className="text-white text-base">Autor: {newsDetails?.author}</Text>
         </View>
-        <Text className="text-white mt-3 font-medium text-base">
-          {newsDetails?.contents}
-        </Text>
+        <Text className="text-white mt-3 font-medium text-base">{newsDetails?.contents}</Text>
       </ScrollView>
-    )
+    );
   }
 
   return (

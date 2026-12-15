@@ -35,6 +35,7 @@ You can start developing by editing the files inside the **src/app** directory. 
 - React Compiler enabled
 
 ## Screens (everything here can be changed, this is just graph we wrote):
+
 - Menu
 - Settings (Color picker, dark mode, authors)
 - Profile Picker
@@ -77,4 +78,3 @@ Append `!` after the type (e.g. `feat!: change vault format`) or add a `BREAKING
 - [Expo documentation](https://docs.expo.dev/) — Expo fundamentals and guides
 - [Uniwind documentation](https://docs.uniwind.dev) — Tailwind for React Native
 - [Expo Router](https://docs.expo.dev/router/introduction) — file-based routing
-

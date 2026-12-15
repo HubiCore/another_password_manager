@@ -1,0 +1,14 @@
+name: Setup
+description: Node z .nvmrc, cache npm i instalacja zależności z lockfile'a
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+
+    # npm ci = dokładnie wersje z package-lock.json; wywala się, gdy lock i package.json się rozjadą
+    - run: npm ci --no-audit --no-fund
+      shell: bash

@@ -10,7 +10,12 @@ export default function OldStartScreen(): JSX.Element {
       </View>
       <View className="flex-row gap-4">
         <MenuButton iconName="key-outline" buttonLabel="Passwords" color="emerald" href="/" />
-        <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" color="amber" href="/2fa" />
+        <MenuButton
+          iconName="shield-checkmark-outline"
+          buttonLabel="2fa"
+          color="amber"
+          href="/2fa"
+        />
       </View>
       <View className="flex-row gap-4 ">
         <MenuButton iconName="warning-outline" buttonLabel="Data leaks" color="fuchsia" href="/" />

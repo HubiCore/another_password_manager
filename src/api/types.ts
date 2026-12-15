@@ -4,6 +4,6 @@ export type NewsFullType = {
   author: string;
   contents: string;
   synopsis: string;
-}
+};
 
 export type NewsDetailsType = Omit<NewsFullType, "contents">;

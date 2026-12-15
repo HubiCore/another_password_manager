@@ -1,14 +1,30 @@
-import { useEffect, useRef } from "react"
-import { Animated, PanResponder, type ViewProps } from "react-native"
+import { useEffect, useRef, useState } from "react";
+import { Animated, PanResponder, type ViewProps } from "react-native";
 
 type RacketProps = ViewProps & {
-  width?: number
-  height?: number
-  color?: string
-  borderRadius?: number
-  onMove?: (x: number) => void
+  width?: number;
+  height?: number;
+  color?: string;
+  borderRadius?: number;
+  onMove?: (x: number) => void;
   /** max przesunięcie od środka w lewo/prawo (px) */
-  range?: number
+  range?: number;
+};
+
+type DragState = { startX: number; posX: number; range: number };
+
+function createResponder(pan: Animated.ValueXY, drag: { current: DragState }) {
+  return PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderGrant: () => {
+      drag.current.startX = drag.current.posX;
+    },
+    onPanResponderMove: (_, g) => {
+      const r = drag.current.range;
+      pan.x.setValue(Math.max(-r, Math.min(r, drag.current.startX + g.dx)));
+    },
+  });
 }
 
 export default function Racket({
@@ -21,33 +37,25 @@ export default function Racket({
   style,
   ...rest
 }: RacketProps) {
-  const pan = useRef(new Animated.ValueXY()).current
-  const startX = useRef(0)
-  const posX = useRef(0)
-  const rangeRef = useRef(range)
-  rangeRef.current = range
+  const [pan] = useState(() => new Animated.ValueXY());
+  // stan przeciągania: mutowany tylko w callbackach i efektach, nigdy w renderze
+  const drag = useRef({ startX: 0, posX: 0, range });
+
+  useEffect(() => {
+    drag.current.range = range;
+  }, [range]);
 
   useEffect(() => {
     const id = pan.x.addListener(({ value }) => {
-      posX.current = value
-      onMove?.(value)
-    })
-    return () => pan.x.removeListener(id)
-  }, [pan, onMove])
+      drag.current.posX = value;
+      onMove?.(value);
+    });
+    return () => pan.x.removeListener(id);
+  }, [pan, onMove]);
 
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: () => {
-        startX.current = posX.current
-      },
-      onPanResponderMove: (_, g) => {
-        const r = rangeRef.current
-        pan.x.setValue(Math.max(-r, Math.min(r, startX.current + g.dx)))
-      },
-    })
-  ).current
+  // ref jest czytany wyłącznie w callbackach gestów, nie w renderze
+  // eslint-disable-next-line react-hooks/refs
+  const [panResponder] = useState(() => createResponder(pan, drag));
 
   return (
     <Animated.View
@@ -60,5 +68,5 @@ export default function Racket({
       ]}
       {...rest}
     />
-  )
+  );
 }

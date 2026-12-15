@@ -1,0 +1,163 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: 1
+
+jobs:
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Generate expo-env.d.ts
+        run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
+      - run: npm run typecheck
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run lint -- --max-warnings=0
+
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run format:check
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # przejdzie bez niczego, dopóki w package.json nie ma skryptu "test"
+      - run: npm run test --if-present -- --ci
+
+  expo-doctor:
+    name: Expo Doctor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # zgodność wersji paczek z SDK, poprawność app.json, duplikaty natywnych modułów
+      - run: npx --yes expo-doctor
+
+  bundle:
+    name: Bundle (${{ matrix.platform }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [android, ios]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # buduje bundle JS przez Metro: łapie złe importy, błędy Babela, problemy z metro.config.js
+      - run: npx expo export --platform ${{ matrix.platform }} --output-dir dist
+
+  unused-code:
+    name: Unused deps & code (knip)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # TODO: usuń continue-on-error, gdy knip.json będzie dostrojony i raport czysty
+      - run: npx --yes knip
+        continue-on-error: true
+
+  audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      # tylko zależności produkcyjne, blokuje od poziomu "high"
+      - run: npm audit --omit=dev --audit-level=high
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      # sprawdza tylko zależności DODANE/ZMIENIONE w PR: CVE i licencje
+      # TODO: usuń continue-on-error, gdy repo dostanie Dependency graph + Code Security
+      # (albo zostanie upublicznione); na razie błąd "not supported" nie blokuje CI
+      - uses: actions/dependency-review-action@v4
+        id: depreview
+        continue-on-error: true
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure
+      - name: Informacja o wyniku Dependency review
+        if: steps.depreview.outcome == 'failure'
+        run: echo "NIE BĘDĘ PŁACIĆ ZA CODE SECURITY, skip"
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # skanuje commity z push/PR w poszukiwaniu kluczy, tokenów, haseł
+      - uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --results=verified,unknown
+
+  # Jeden zbiorczy status do ustawienia jako "required" w ochronie brancha main
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs:
+      - typecheck
+      - lint
+      - format
+      - test
+      - expo-doctor
+      - bundle
+      - unused-code
+      - audit
+      - dependency-review
+      - secrets
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "Któryś z jobów nie przeszedł."
+          exit 1
+      - run: echo "Wszystko zielone."

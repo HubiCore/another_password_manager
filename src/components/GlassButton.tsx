@@ -9,15 +9,16 @@ import { GlassClassNameColors, GlassColorsType, GlassIconColors } from "./Colors
 import { createContext } from "@/components/GenericContext";
 
 interface GlassButtonContextValue {
-  color: GlassColorsType
-};
+  color: GlassColorsType;
+}
 
-const [GlassButtonProvider, useGlassButton] = createContext<GlassButtonContextValue>("GlassButtonContext");
+const [GlassButtonProvider, useGlassButton] =
+  createContext<GlassButtonContextValue>("GlassButtonContext");
 
 const glassButtonColorMap = tv({
   base: "flex-1 gap-2 overflow-hidden border bg-transparent",
   variants: {
-    color: GlassClassNameColors
+    color: GlassClassNameColors,
   },
   defaultVariants: { color: "white" },
 });
@@ -33,9 +34,10 @@ type GlassButtonProps = Omit<ButtonRootProps, "feedbackVariant"> & { color?: Gla
 
 export function GlassButton({ color = "white", className, children, ...rest }: GlassButtonProps) {
   const contextValue = useMemo(
-    () => ({
-      color
-    } as GlassButtonContextValue),
+    () =>
+      ({
+        color,
+      }) as GlassButtonContextValue,
     [color]
   );
 
@@ -54,32 +56,30 @@ export function GlassButton({ color = "white", className, children, ...rest }: G
         }
         {...rest}
       >
-        { children }
+        {children}
       </Button>
     </GlassButtonProvider>
   );
 }
 
-type GlassButtonLabelProps = Omit<TextProps, "ref"> & { buttonLabel: string; }
+type GlassButtonLabelProps = Omit<TextProps, "ref"> & { buttonLabel: string };
 
-function Label({ buttonLabel, style, ...rest } : GlassButtonLabelProps) {
+function Label({ buttonLabel, style, ...rest }: GlassButtonLabelProps) {
   const { color } = useGlassButton();
 
   return (
     <Text style={{ ...style, color: GlassIconColors[color] }} {...rest}>
       {buttonLabel}
     </Text>
-  )
+  );
 }
 
-type GlassButtonIconProps = TextProps & { iconName: keyof typeof Ionicons.glyphMap; size?: number }
+type GlassButtonIconProps = TextProps & { iconName: keyof typeof Ionicons.glyphMap; size?: number };
 
 function Icon({ iconName, size, ...rest }: GlassButtonIconProps) {
   const { color } = useGlassButton();
 
-  return (
-    <Ionicons name={iconName} size={size ?? 18} color={GlassIconColors[color]} {...rest} />
-  )
+  return <Ionicons name={iconName} size={size ?? 18} color={GlassIconColors[color]} {...rest} />;
 }
 
 GlassButton.Label = Label;

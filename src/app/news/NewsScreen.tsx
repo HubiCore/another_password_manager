@@ -15,40 +15,39 @@ export default function NewsScreen() {
 
   const router = useRouter();
 
-  const load = useCallback(async () => {
+  const load = useCallback(() => {
     const requestId = ++lastRequest.current;
-    setLoading(true);
-    setError(null);
 
-    try {
-      const data = await api.listNews();
-      if (requestId !== lastRequest.current) return;
-      setNews(data);
-      setError(null);
-    } catch (e) {
-      if (requestId !== lastRequest.current) return;
-      setError((e as Error).message);
-    } finally {
-      if (requestId === lastRequest.current) {
-        setLoading(false);
-      }
-    }
+    api
+      .listNews()
+      .then((data) => {
+        if (requestId !== lastRequest.current) return;
+        setNews(data);
+        setError(null);
+      })
+      .catch((e: Error) => {
+        if (requestId !== lastRequest.current) return;
+        setError(e.message);
+      })
+      .finally(() => {
+        if (requestId === lastRequest.current) setLoading(false);
+      });
   }, []);
 
-  useEffect(() => void load(), [])
+  useEffect(() => load(), [load]);
+
+  const refresh = () => {
+    setLoading(true);
+    setError(null);
+    load();
+  };
 
   let children;
 
   if (error) {
-    children = (
-      <Text className="text-red-500 self-center font-bold text-xl mt-5">
-        {error}
-      </Text>
-    );
+    children = <Text className="text-red-500 self-center font-bold text-xl mt-5">{error}</Text>;
   } else if (loading) {
-    children = (
-      <ActivityIndicator size="large" />
-    );
+    children = <ActivityIndicator size="large" />;
   } else {
     children = (
       <FlatList
@@ -63,12 +62,8 @@ export default function NewsScreen() {
             <Text className="text-white text-3xl font-bold mt-6 ml-2">
               {item.title.toUpperCase()}
             </Text>
-            <Text className="text-white ml-2">
-              Autor: {item.author}
-            </Text>
-            <Text className="text-white mb-6 ml-2">
-              {item.synopsis}
-            </Text>
+            <Text className="text-white ml-2">Autor: {item.author}</Text>
+            <Text className="text-white mb-6 ml-2">{item.synopsis}</Text>
           </GlassButton>
         )}
       />
@@ -84,7 +79,7 @@ export default function NewsScreen() {
         <GlassButton
           color="white"
           className="flex-1 h-[65px] w-[65px] rounded-full"
-          onPress={() => void load()}
+          onPress={refresh}
         >
           <GlassButton.Icon size={30} iconName="refresh" />
         </GlassButton>

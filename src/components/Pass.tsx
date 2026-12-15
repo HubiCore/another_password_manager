@@ -13,7 +13,9 @@ type PassProps = {
 };
 
 const PERIOD = 30;
-const BAR_COLORS = (Object.keys(GlassClassNameColors) as GlassColorsType[]).filter((c) => c !== "white");
+const BAR_COLORS = (Object.keys(GlassClassNameColors) as GlassColorsType[]).filter(
+  (c) => c !== "white"
+);
 
 function randomColor(): GlassColorsType {
   return BAR_COLORS[Math.floor(Math.random() * BAR_COLORS.length)];
@@ -46,7 +48,7 @@ function base32Decode(input: string): Uint8Array {
   return new Uint8Array(out);
 }
 
-export function totp(secret: string, time: number, digits = 6, period = PERIOD): string | null {
+function totp(secret: string, time: number, digits = 6, period = PERIOD): string | null {
   let key: Uint8Array;
   try {
     key = base32Decode(extractSecret(secret));
@@ -82,7 +84,9 @@ function TotpCode({ secret }: { secret: string }) {
   const code = totp(secret, now);
 
   if (code === null) {
-    return <Typography.Paragraph style={{ fontSize: 16 }}>Nieprawidłowy sekret</Typography.Paragraph>;
+    return (
+      <Typography.Paragraph style={{ fontSize: 16 }}>Nieprawidłowy sekret</Typography.Paragraph>
+    );
   }
 
   const secondsLeft = PERIOD - (Math.floor(now / 1000) % PERIOD);
@@ -90,7 +94,9 @@ function TotpCode({ secret }: { secret: string }) {
   return (
     <View className="gap-2">
       <View className="flex-row justify-between items-center">
-        <Typography.Paragraph selectable style={{ fontSize: 28 }}>{code}</Typography.Paragraph>
+        <Typography.Paragraph selectable style={{ fontSize: 28 }}>
+          {code}
+        </Typography.Paragraph>
         <Typography.Paragraph style={{ fontSize: 20 }}>{secondsLeft} s</Typography.Paragraph>
       </View>
       <ProgressBar progress={(secondsLeft - 1) / PERIOD} color={color} />
@@ -112,7 +118,12 @@ export default function Pass({ id, name, code }: PassProps) {
         }}
       >
         <View className="flex-row">
-          <MenuButton iconName="person-add-outline" buttonLabel="Dodaj" color="emerald" href={{ pathname: "/Generator", params: { id } }} />
+          <MenuButton
+            iconName="person-add-outline"
+            buttonLabel="Dodaj"
+            color="emerald"
+            href={{ pathname: "/Generator", params: { id } }}
+          />
         </View>
       </View>
     );

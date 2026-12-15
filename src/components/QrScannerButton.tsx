@@ -35,7 +35,11 @@ export function QrScannerButton({ onScan }: { onScan: (v: string) => void }) {
               onScan(data);
             }}
           />
-          <GlassButton color="red" className="flex-none self-center w-32 h-[40px] my-4" onPress={() => setOpen(false)}>
+          <GlassButton
+            color="red"
+            className="flex-none self-center w-32 h-[40px] my-4"
+            onPress={() => setOpen(false)}
+          >
             <GlassButton.Label buttonLabel="Wyjdź" />
           </GlassButton>
         </View>
