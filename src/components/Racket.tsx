@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, PanResponder, type ViewProps } from "react-native";
 
 type RacketProps = ViewProps & {
@@ -18,14 +18,14 @@ export default function Racket({
   style,
   ...rest
 }: RacketProps) {
-  const pan = useRef(new Animated.ValueXY()).current;
+  const [pan] = useState(() => new Animated.ValueXY());
 
   useEffect(() => {
     const id = pan.x.addListener(({ value }) => onMove?.(value));
     return () => pan.x.removeListener(id);
   }, [pan, onMove]);
 
-  const panResponder = useRef(
+  const [panResponder] = useState(() =>
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onPanResponderGrant: () => {
@@ -38,7 +38,7 @@ export default function Racket({
         pan.flattenOffset();
       },
     })
-  ).current;
+  );
 
   return (
     <Animated.View

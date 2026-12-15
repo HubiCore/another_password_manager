@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useEffectEvent, useState, type RefObject } from "react";
 import { Animated, type ViewProps } from "react-native";
 
 export type Rect = { x: number; y: number; width: number; height: number };
@@ -22,9 +22,8 @@ export default function Ball({
   style,
   ...rest
 }: BallProps) {
-  const pos = useRef(new Animated.ValueXY()).current;
-  const onHitRef = useRef(onPaddleHit);
-  onHitRef.current = onPaddleHit;
+  const [pos] = useState(() => new Animated.ValueXY());
+  const handlePaddleHit = useEffectEvent(() => onPaddleHit?.());
 
   useEffect(() => {
     if (arena.width === 0 || arena.height === 0) return;
@@ -72,7 +71,7 @@ export default function Ball({
         //kąt
         const hit = (x + size / 2 - (p.x + p.width / 2)) / (p.width / 2);
         vx = hit * speed;
-        onHitRef.current?.();
+        handlePaddleHit();
       }
 
       //jak wypada to piłka wraca

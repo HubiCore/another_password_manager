@@ -32,7 +32,7 @@ export default function ProgressBar({ progress, color, className, ...rest }: Pro
     }).start();
 
     return () => progressValue.stopAnimation();
-  }, [progress]);
+  }, [progress, progressValue]);
 
   return (
     <View className={progressBarColorMap({ color, className })} {...rest}>

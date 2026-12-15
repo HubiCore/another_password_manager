@@ -16,27 +16,34 @@ export default function NewsDetails() {
 
   const lastRequest = useRef(0);
 
-  const load = useCallback(async () => {
-    const requestId = ++lastRequest.current;
+  // Nowe id to nowe ładowanie: reset w trakcie renderu zamiast w efekcie
+  const [prevId, setPrevId] = useState(id);
+  if (id !== prevId) {
+    setPrevId(id);
     setLoading(true);
     setError(null);
+  }
 
-    try {
-      const data = await api.getNews(id);
-      if (requestId !== lastRequest.current) return;
-      setNewsDetails(data);
-      setError(null);
-    } catch (e) {
-      if (requestId !== lastRequest.current) return;
-      setError((e as Error).message);
-    } finally {
-      if (requestId === lastRequest.current) {
-        setLoading(false);
-      }
-    }
+  const load = useCallback(() => {
+    const requestId = ++lastRequest.current;
+
+    api
+      .getNews(id)
+      .then((data) => {
+        if (requestId !== lastRequest.current) return;
+        setNewsDetails(data);
+        setError(null);
+      })
+      .catch((e: Error) => {
+        if (requestId !== lastRequest.current) return;
+        setError(e.message);
+      })
+      .finally(() => {
+        if (requestId === lastRequest.current) setLoading(false);
+      });
   }, [id]);
 
-  useEffect(() => void load(), [load]);
+  useEffect(() => load(), [load]);
 
   let content;
 

@@ -15,27 +15,32 @@ export default function NewsScreen() {
 
   const router = useRouter();
 
-  const load = useCallback(async () => {
+  const load = useCallback(() => {
     const requestId = ++lastRequest.current;
-    setLoading(true);
-    setError(null);
 
-    try {
-      const data = await api.listNews();
-      if (requestId !== lastRequest.current) return;
-      setNews(data);
-      setError(null);
-    } catch (e) {
-      if (requestId !== lastRequest.current) return;
-      setError((e as Error).message);
-    } finally {
-      if (requestId === lastRequest.current) {
-        setLoading(false);
-      }
-    }
+    api
+      .listNews()
+      .then((data) => {
+        if (requestId !== lastRequest.current) return;
+        setNews(data);
+        setError(null);
+      })
+      .catch((e: Error) => {
+        if (requestId !== lastRequest.current) return;
+        setError(e.message);
+      })
+      .finally(() => {
+        if (requestId === lastRequest.current) setLoading(false);
+      });
   }, []);
 
-  useEffect(() => void load(), []);
+  useEffect(() => load(), [load]);
+
+  const refresh = () => {
+    setLoading(true);
+    setError(null);
+    load();
+  };
 
   let children;
 
@@ -74,7 +79,7 @@ export default function NewsScreen() {
         <GlassButton
           color="white"
           className="flex-1 h-[65px] w-[65px] rounded-full"
-          onPress={() => void load()}
+          onPress={refresh}
         >
           <GlassButton.Icon size={30} iconName="refresh" />
         </GlassButton>

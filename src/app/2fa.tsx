@@ -1,8 +1,7 @@
 import { ScrollView, View } from "react-native";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { GlassButton } from "@/components/GlassButton";
-import ProgressBar from "@/components/ProgressBar";
 import Pass from "@/components/Pass";
 
 export default function TwoFA() {
@@ -12,10 +11,9 @@ export default function TwoFA() {
   // Parametry trasy niosą tylko ostatnio dodany kod, więc zbieramy wszystkie w stanie
   const [saved, setSaved] = useState<Record<string, { name: string; code: string }>>({});
 
-  useEffect(() => {
-    if (!id || !name || !code) return;
+  if (id && name && code && (saved[id]?.name !== name || saved[id]?.code !== code)) {
     setSaved((prev) => ({ ...prev, [id]: { name, code } }));
-  }, [id, name, code]);
+  }
 
   const handleAddPass = () => {
     setCount((prev) => prev + 1);
@@ -35,4 +33,3 @@ export default function TwoFA() {
     </ScrollView>
   );
 }
-<ProgressBar progress={1}></ProgressBar>;

@@ -8,13 +8,13 @@ function minLen(val: string): boolean {
   return val.length > 7;
 }
 function hasCapital(val: string): boolean {
-  return val.toLowerCase() != val;
+  return val.toLowerCase() !== val;
 }
 function hasDigit(val: string): boolean {
-  return val.match("[0-9]") != null;
+  return val.match("[0-9]") !== null;
 }
 function hasSpecial(val: string): boolean {
-  return val.match("[!@#<>,]") != null;
+  return val.match("[!@#<>,]") !== null;
 }
 
 const constraints = [
@@ -31,7 +31,7 @@ export default function Tester() {
   const [leakCount, setLeakCount] = useState(0);
 
   let checkHaveIBeenPwned = async () => {
-    if (password.length == 0) return;
+    if (password.length === 0) return;
 
     let hash = sha1(password);
     let subhash = hash.slice(0, 5);
@@ -45,10 +45,10 @@ export default function Tester() {
     let text = await resp.text();
     let lines = text.split("\r\n");
 
-    let matching = lines.filter((s) => subhash + s.toLowerCase().split(":")[0] == hash);
+    let matching = lines.filter((s) => subhash + s.toLowerCase().split(":")[0] === hash);
 
     setLeakedCheck(true);
-    if (matching.length == 0) {
+    if (matching.length === 0) {
       setLeakCount(0);
     } else {
       setLeakCount(Number(matching[0].split(":")[1]));
@@ -67,7 +67,7 @@ export default function Tester() {
         <TextField className="w-full">
           <Label>Password</Label>
           <Input value={password} onChangeText={onPasswordChange} secureTextEntry />
-          <Description>Type in your password to check it's strength</Description>
+          <Description>Type in your password to check its strength</Description>
         </TextField>
       </View>
       {constraints.map((constr) => {
