@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Animated, PanResponder, type ViewProps } from "react-native";
 
 type RacketProps = ViewProps & {
@@ -22,32 +22,35 @@ export default function Racket({
   ...rest
 }: RacketProps) {
   const [pan] = useState(() => new Animated.ValueXY());
-  const startX = useRef(0);
-  const posX = useRef(0);
-  const rangeRef = useRef(range);
+  // stan przeciągania: mutowany tylko w callbackach i efektach, nigdy w renderze
+  const [drag] = useState({ startX: 0, posX: 0, range });
 
   useEffect(() => {
-    rangeRef.current = range;
-  }, [range]);
+    // celowa mutacja: PanResponder czyta aktualny range poza renderem
+    // eslint-disable-next-line react-hooks/immutability
+    drag.range = range;
+  }, [drag, range]);
 
   useEffect(() => {
     const id = pan.x.addListener(({ value }) => {
-      posX.current = value;
+      // eslint-disable-next-line react-hooks/immutability
+      drag.posX = value;
       onMove?.(value);
     });
     return () => pan.x.removeListener(id);
-  }, [pan, onMove]);
+  }, [pan, drag, onMove]);
 
   const [panResponder] = useState(() =>
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
-        startX.current = posX.current;
+        // eslint-disable-next-line react-hooks/immutability
+        drag.startX = drag.posX;
       },
       onPanResponderMove: (_, g) => {
-        const r = rangeRef.current;
-        pan.x.setValue(Math.max(-r, Math.min(r, startX.current + g.dx)));
+        const r = drag.range;
+        pan.x.setValue(Math.max(-r, Math.min(r, drag.startX + g.dx)));
       },
     })
   );
