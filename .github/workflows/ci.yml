@@ -114,10 +114,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # sprawdza tylko zależności DODANE/ZMIENIONE w PR: CVE i licencje
+      # TODO: usuń continue-on-error, gdy repo dostanie Dependency graph + Code Security
+      # (albo zostanie upublicznione); na razie błąd "not supported" nie blokuje CI
       - uses: actions/dependency-review-action@v4
+        id: depreview
+        continue-on-error: true
         with:
           fail-on-severity: moderate
           comment-summary-in-pr: on-failure
+      - name: Informacja o wyniku Dependency review
+        if: steps.depreview.outcome == 'failure'
+        run: echo "NIE BĘDĘ PŁACIĆ ZA CODE SECURITY, skip"
 
   secrets:
     name: Secret scan
