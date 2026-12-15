@@ -116,7 +116,7 @@ jobs:
       # sprawdza tylko zależności DODANE/ZMIENIONE w PR: CVE i licencje
       # TODO: usuń continue-on-error, gdy repo dostanie Dependency graph + Code Security
       # (albo zostanie upublicznione); na razie błąd "not supported" nie blokuje CI
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         id: depreview
         continue-on-error: true
         with:
