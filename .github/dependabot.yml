@@ -28,6 +28,34 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-native"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # wersje tych paczek dyktuje Expo SDK: `npx expo install --fix`
+      - dependency-name: "react"
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      - dependency-name: "react-dom"
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      - dependency-name: "react-native-*"
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      # Expo SDK 58 wymaga TS ~6.0.3, a typescript-eslint nie obsługuje TS 7
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # heroui-native wymaga tailwind-variants ^3
+      - dependency-name: "tailwind-variants"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
