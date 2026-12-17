@@ -64,7 +64,13 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       # zgodność wersji paczek z SDK, poprawność app.json, duplikaty natywnych modułów
+      # nie blokuje CI: lista wersji jest pobierana z sieci, więc każdy patch Expo psułby maina
       - run: npx --yes expo-doctor
+        id: doctor
+        continue-on-error: true
+      - name: Ostrzeżenie z Expo Doctor
+        if: steps.doctor.outcome == 'failure'
+        run: echo "::warning title=Expo Doctor::Doctor zgłosił problemy, szczegóły w logu. Złe wersje paczek naprawia npx expo install --fix"
 
   bundle:
     name: Bundle (${{ matrix.platform }})
