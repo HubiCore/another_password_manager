@@ -90,12 +90,12 @@ export default function Tester() {
         leakedCheck ? 
         leakCount > 0 ? 
         <View className="flex-row bg-red-600 px-1 py-2 rounded-sm">
-          <Typography>
+          <Typography className="text-white">
             Password has been leaked { Intl.NumberFormat("pl-PL").format(leakCount) } times.
           </Typography>
         </View> :
         <View className="flex-row bg-green-600 px-1 py-2 rounded-sm">
-          <Typography>
+          <Typography className="text-white">
             Password has not been leaked.
           </Typography>
         </View> : <></>
@@ -103,7 +103,7 @@ export default function Tester() {
       {
         error ? 
         <View className="flex-row bg-red-600 px-1 py-2 rounded-sm">
-          <Typography>
+          <Typography className="text-white">
             An error has occured. Try again later.
           </Typography>
         </View>

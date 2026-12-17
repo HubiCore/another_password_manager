@@ -57,7 +57,7 @@ export default function HomeScreen() {
             justifyContent: "center",
           }}
         >
-          <Text style={{ fontSize: 32, fontWeight: "bold", color: "#888" }}>
+          <Text className="text-3xl font-bold text-[#888]">
             {TEXTS[textIndex]}
           </Text>
         </View>

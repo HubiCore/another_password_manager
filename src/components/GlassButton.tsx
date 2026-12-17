@@ -4,6 +4,7 @@ import { Button, type ButtonRootProps } from "heroui-native";
 import { useMemo } from "react";
 import { Text, StyleSheet, TextProps } from "react-native";
 import { tv } from "tailwind-variants";
+import { useUniwind } from "uniwind";
 
 import { GlassClassNameColors, GlassColorsType, GlassIconColors } from "./Colors";
 import { createContext } from "@/components/GenericContext";
@@ -29,9 +30,14 @@ const pressAnimation = {
   },
 };
 
+function useThemeName() {
+  return useUniwind().theme === "dark" ? "dark" : "light";
+}
+
 type GlassButtonProps = Omit<ButtonRootProps, "feedbackVariant"> & { color?: GlassColorsType };
 
 export function GlassButton({ color = "white", className, children, ...rest }: GlassButtonProps) {
+  const theme = useThemeName();
   const contextValue = useMemo(
     () => ({
       color
@@ -47,7 +53,7 @@ export function GlassButton({ color = "white", className, children, ...rest }: G
         background={
           <BlurView
             intensity={40}
-            tint="dark"
+            tint={theme}
             pointerEvents="none"
             style={StyleSheet.absoluteFill}
           />
@@ -64,9 +70,10 @@ type GlassButtonLabelProps = Omit<TextProps, "ref"> & { buttonLabel: string; }
 
 function Label({ buttonLabel, style, ...rest } : GlassButtonLabelProps) {
   const { color } = useGlassButton();
+  const theme = useThemeName();
 
   return (
-    <Text style={{ ...style, color: GlassIconColors[color] }} {...rest}>
+    <Text className="text-sm" style={[style, { color: GlassIconColors[theme][color] }]} {...rest}>
       {buttonLabel}
     </Text>
   )
@@ -76,9 +83,10 @@ type GlassButtonIconProps = TextProps & { iconName: keyof typeof Ionicons.glyphM
 
 function Icon({ iconName, size, ...rest }: GlassButtonIconProps) {
   const { color } = useGlassButton();
+  const theme = useThemeName();
 
   return (
-    <Ionicons name={iconName} size={size ?? 18} color={GlassIconColors[color]} {...rest} />
+    <Ionicons name={iconName} size={size ?? 18} color={GlassIconColors[theme][color]} {...rest} />
   )
 }
 

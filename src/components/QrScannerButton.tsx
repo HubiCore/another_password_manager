@@ -3,10 +3,12 @@ import { Modal, View } from "react-native";
 import { Button } from "heroui-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { GlassButton } from "./GlassButton";
+import { useSettings } from "./SettingsContext";
 export function QrScannerButton({ onScan }: { onScan: (v: string) => void }) {
   const [open, setOpen] = useState(false);
   const [permission, requestPermission] = useCameraPermissions();
   const scanned = useRef(false);
+  const { settings } = useSettings();
 
   const handleOpen = async () => {
     if (!permission?.granted) {
@@ -23,7 +25,7 @@ export function QrScannerButton({ onScan }: { onScan: (v: string) => void }) {
         <Button.Label>Skanuj QR</Button.Label>
       </Button>
 
-      <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
+      <Modal visible={open} animationType={settings.reduceMotion ? "none" : "slide"} onRequestClose={() => setOpen(false)}>
         <View className="flex-1 bg-black">
           <CameraView
             style={{ flex: 1 }}

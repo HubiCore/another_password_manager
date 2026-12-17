@@ -4,6 +4,8 @@ import { tv } from "tailwind-variants";
 
 import { GlassClassNameColors, GlassColorsType } from "@/components/Colors";
 import { BlurView } from "expo-blur";
+import { useUniwind } from "uniwind";
+import { useSettings } from "@/components/SettingsContext";
 
 const progressBarColorMap = tv({
   base: "w-[100%] h-[30px] gap-2 overflow-hidden border flex-row justify-end rounded-full",
@@ -18,6 +20,8 @@ export type ProgressBarParams = ViewProps & { color?: GlassColorsType, progress:
 export default function ProgressBar({ progress, color, className, ...rest }: ProgressBarParams) {
   const progressValue = useAnimatedValue(progress);
   const previousProgress = useRef(progress);
+  const { reduceMotion } = useSettings().settings;
+  const tint = useUniwind().theme === "dark" ? "dark" : "light";
 
   useEffect(() => {
     // Wzrost wartości oznacza nowy cykl: zaczynamy od pełnego paska
@@ -28,22 +32,22 @@ export default function ProgressBar({ progress, color, className, ...rest }: Pro
       easing: Easing.linear,
       toValue: progress,
       useNativeDriver: true,
-      duration: 1000,
+      duration: reduceMotion ? 0 : 1000,
     }).start();
 
     return () => progressValue.stopAnimation();
-  }, [progress]);
+  }, [progress, reduceMotion]);
 
   return (
     <View className={progressBarColorMap({ color, className })} {...rest}>
       <BlurView
         intensity={40}
-        tint="dark"
+        tint={tint}
         pointerEvents="none"
         style={StyleSheet.absoluteFill}
       >
         <Animated.View
-          className={`h-[100%] w-[100%] gap-2 bg-black`}
+          className={`h-[100%] w-[100%] gap-2 bg-background`}
           style={{
             transformOrigin: "100% 50% 0",
             transform: [{

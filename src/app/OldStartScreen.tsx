@@ -18,7 +18,7 @@ export default function OldStartScreen(): JSX.Element {
       </View>
       <View className="flex-row gap-4 mt-auto">
         <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="red" href="/" />
-        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="sky" />
+        <MenuButton iconName="settings-outline" buttonLabel="Settings" color="sky" href="/Settings" />
       </View>
     </View>
   );

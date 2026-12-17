@@ -60,13 +60,13 @@ export default function NewsScreen() {
             }}
             className="flex-col justify-start items-start my-1 h-auto"
           >
-            <Text className="text-white text-3xl font-bold mt-6 ml-2">
+            <Text className="text-foreground text-3xl font-bold mt-6 ml-2">
               {item.title.toUpperCase()}
             </Text>
-            <Text className="text-white ml-2">
+            <Text className="text-foreground text-sm ml-2">
               Autor: {item.author}
             </Text>
-            <Text className="text-white mb-6 ml-2">
+            <Text className="text-foreground text-sm mb-6 ml-2">
               {item.synopsis}
             </Text>
           </GlassButton>
@@ -78,7 +78,7 @@ export default function NewsScreen() {
   return (
     <View className="flex-1 bg-background justify-start gap-4 px-4 pt-10">
       <View className="flex flex-row m-2">
-        <Text className="flex-9 text-white mx-2 text-4xl font-bold self-center">
+        <Text className="flex-9 text-foreground mx-2 text-4xl font-bold self-center">
           Real fake news
         </Text>
         <GlassButton

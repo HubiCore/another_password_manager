@@ -2,7 +2,8 @@ import { hmac } from "@noble/hashes/hmac.js";
 import { sha1 } from "@noble/hashes/legacy.js";
 import { Typography } from "heroui-native";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
+import { useSettings } from "./SettingsContext";
 import MenuButton from "./MenuButton";
 import ProgressBar from "./ProgressBar";
 import { GlassClassNameColors, GlassColorsType } from "./Colors";
@@ -65,9 +66,26 @@ export function totp(secret: string, time: number, digits = 6, period = PERIOD):
   return code.toString().padStart(digits, "0");
 }
 
+function HiddenCode({ code }: { code: string }) {
+  const [revealed, setRevealed] = useState(false);
+
+  return (
+    <Pressable
+      onPress={() => setRevealed((prev) => !prev)}
+      accessibilityRole="button"
+      accessibilityLabel={revealed ? "Ukryj kod" : "Pokaż kod"}
+    >
+      <Typography.Paragraph selectable={revealed} className="text-3xl">
+        {revealed ? code : "•".repeat(code.length)}
+      </Typography.Paragraph>
+    </Pressable>
+  );
+}
+
 function TotpCode({ secret }: { secret: string }) {
   const [now, setNow] = useState(() => Date.now());
   const [color] = useState(randomColor);
+  const { hideCodes } = useSettings().settings;
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
@@ -82,7 +100,7 @@ function TotpCode({ secret }: { secret: string }) {
   const code = totp(secret, now);
 
   if (code === null) {
-    return <Typography.Paragraph style={{ fontSize: 16 }}>Nieprawidłowy sekret</Typography.Paragraph>;
+    return <Typography.Paragraph className="text-base">Nieprawidłowy sekret</Typography.Paragraph>;
   }
 
   const secondsLeft = PERIOD - (Math.floor(now / 1000) % PERIOD);
@@ -90,8 +108,12 @@ function TotpCode({ secret }: { secret: string }) {
   return (
     <View className="gap-2">
       <View className="flex-row justify-between items-center">
-        <Typography.Paragraph selectable style={{ fontSize: 28 }}>{code}</Typography.Paragraph>
-        <Typography.Paragraph style={{ fontSize: 20 }}>{secondsLeft} s</Typography.Paragraph>
+        {hideCodes ? (
+          <HiddenCode code={code} />
+        ) : (
+          <Typography.Paragraph selectable className="text-3xl">{code}</Typography.Paragraph>
+        )}
+        <Typography.Paragraph className="text-xl">{secondsLeft} s</Typography.Paragraph>
       </View>
       <ProgressBar progress={(secondsLeft - 1) / PERIOD} color={color} />
     </View>
@@ -129,9 +151,9 @@ export default function Pass({ id, name, code }: PassProps) {
         paddingVertical: 10,
       }}
     >
-      <Typography.Paragraph style={{ fontSize: 16 }}>{name}</Typography.Paragraph>
+      <Typography.Paragraph className="text-base">{name}</Typography.Paragraph>
       <TotpCode secret={code} />
-      <View className="w-full h-1 mt-2 rounded-full bg-white/40" />
+      <View className="w-full h-1 mt-2 rounded-full bg-foreground/40" />
     </View>
   );
 }
