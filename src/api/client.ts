@@ -1,5 +1,5 @@
 import { API_BASE } from "./config";
-import { NewsDetailsType, NewsFullType } from "./types";
+import { NewsDetailsType, NewsFullType, PasswordDetails, PasswordHeader } from "./types";
 
 const TIMEOUT_MS = 8000;
 
@@ -54,6 +54,12 @@ export const api = {
     return request<NewsDetailsType[]>("/news", { method: "GET" });
   },
   getNews(id: string) {
-    return request<NewsFullType>(`/news/${id}`);
-  }
+    return request<NewsFullType>(`/news/${id}`, { method: "GET" });
+  },
+  getPasswordHeaders() {
+    return request<PasswordHeader[]>("/passwords", { method: "GET" });
+  },
+  getPasswordDetails(id: string) {
+    return request<PasswordDetails>(`/passwords/${id}`, { method: "GET" });
+  },
 }

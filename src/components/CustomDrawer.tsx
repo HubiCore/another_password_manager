@@ -7,7 +7,7 @@ export default function CustomDrawer() {
     <DrawerContentScrollView className="bg-black" contentContainerStyle={{ backgroundColor: "#000", flexGrow: 1 }}>
       <View className="gap-2 p-4">
         <MenuButton iconName="home" buttonLabel="Home" href="/" color="sky" />
-        <MenuButton iconName="key-outline" buttonLabel="Passwords" color="emerald" />
+        <MenuButton iconName="key-outline" buttonLabel="Passwords" href="/PasswordsScreen" color="emerald" />
         <MenuButton iconName="shield-checkmark-outline" buttonLabel="2fa" color="amber" />
         <MenuButton iconName="warning-outline" buttonLabel="Data leaks" href="/news/NewsScreen" color="fuchsia" />
         <MenuButton iconName="flask-outline" buttonLabel="Tester" href="/tester" color="red" />

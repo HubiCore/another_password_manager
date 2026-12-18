@@ -7,3 +7,14 @@ export type NewsFullType = {
 }
 
 export type NewsDetailsType = Omit<NewsFullType, "contents">;
+
+export type PasswordHeader = {
+  id: string;
+  domain: string;
+}
+
+export type PasswordDetails = {
+  id: string;
+  password: string;
+  lastAccess: Date;
+}

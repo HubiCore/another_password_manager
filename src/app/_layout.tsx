@@ -25,6 +25,7 @@ export default function RootLayout(): JSX.Element {
               <Drawer.Screen name="tester" options={{ title: ""}} />
               <Drawer.Screen name="news" options={{ title: "" }} />
               <Drawer.Screen name="Authors" options={{ title: "" }} />
+              <Drawer.Screen name="PasswordsScreen" options={{ title: "" }} />
             </Drawer>
           </SafeAreaView>
         </SafeAreaProvider>
