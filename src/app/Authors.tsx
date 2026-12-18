@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from "react";
 import { Text, View, type LayoutChangeEvent } from "react-native";
-import DescriptionArea from "@/components/DescriptionArea";
 import Racket from "@/components/Racket";
 import Ball, { type Rect } from "@/components/Ball";
 
@@ -38,9 +37,7 @@ export default function HomeScreen() {
   );
 
   return (
-    <View style={{ flex: 1 }}>
-      <DescriptionArea value="Autorzy" />
-
+    <View className="flex-1 bg-background">
       <View style={{ flex: 1 }} onLayout={onArenaLayout}>
         <View
           pointerEvents="none"

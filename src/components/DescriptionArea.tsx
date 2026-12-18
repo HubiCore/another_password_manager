@@ -8,17 +8,8 @@ type DescriptionAreaProps = {
 
 export default function DescriptionArea({ value }: DescriptionAreaProps): JSX.Element {
   return (
-    <View
-      style={{
-        backgroundColor: "#2b2b28",
-        borderWidth: 1,
-        borderColor: "#fff",
-        borderRadius: 12,
-        paddingHorizontal: 12,
-        paddingVertical: 10,
-      }}
-    >
-      <Typography.Paragraph selectable style={{ fontSize: 20 }}>
+    <View className="rounded-xl border border-white bg-[#2b2b28] px-3 py-2.5">
+      <Typography.Paragraph selectable className="text-xl">
         {value}
       </Typography.Paragraph>
     </View>
