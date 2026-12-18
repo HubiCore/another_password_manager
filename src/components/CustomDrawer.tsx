@@ -23,6 +23,7 @@ export default function CustomDrawer() {
           color="fuchsia"
         />
         <MenuButton iconName="flask-outline" buttonLabel="Tester" href="/tester" color="red" />
+        <MenuButton iconName="time-outline" buttonLabel="History" href="/history" color="sky" />
         <MenuButton iconName="person-outline" buttonLabel="Profile Picker" color="violet" />
         <MenuButton iconName="settings-outline" buttonLabel="Settings" color="teal" />
         <MenuButton

@@ -28,7 +28,13 @@
         }
       ],
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Aplikacja używa lokalizacji, aby zapisać ją w historii po naciśnięciu przycisku."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
