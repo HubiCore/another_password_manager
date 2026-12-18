@@ -28,6 +28,7 @@ export default function RootLayout(): JSX.Element {
               <Drawer.Screen name="2fa" options={{ title: "" }} />
               <Drawer.Screen name="Authors" options={{ title: "", swipeEnabled: false }} />
               <Drawer.Screen name="Generator" options={{ title: "" }} />
+              <Drawer.Screen name="history" options={{ title: "" }} />
             </Drawer>
           </SafeAreaView>
         </SafeAreaProvider>
