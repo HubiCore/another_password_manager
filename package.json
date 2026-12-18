@@ -11,7 +11,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "api": "json-server db.json --port 8080 --host 0.0.0.0"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
@@ -32,6 +33,7 @@
     "expo-system-ui": "~58.0.7",
     "heroui-native": "^1.0.10",
     "js-sha1": "^0.7.0",
+    "json-server": "^1.0.0-beta.15",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
